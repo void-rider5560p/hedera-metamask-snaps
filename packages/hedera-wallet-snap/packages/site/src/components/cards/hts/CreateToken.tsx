@@ -17,6 +17,7 @@
  * limitations under the License.
  *
  */
+import _ from 'lodash';
 import { FC, useContext, useRef, useState } from 'react';
 import {
   MetaMaskContext,
@@ -63,7 +64,7 @@ const CreateToken: FC<Props> = ({ network, mirrorNodeUrl, setAccountInfo }) => {
         supplyType: 'INFINITE',
         initialSupply: assetType === 'NFT' ? 0 : initialSupply,
       } as CreateTokenRequestParams;
-      if (assetType === 'NFT') {
+      if (assetType === 'NFT' || !_.isEmpty(supplyPublicKey)) {
         createTokenParams.supplyPublicKey = supplyPublicKey;
       }
       const response: any = await createToken(
@@ -167,21 +168,18 @@ const CreateToken: FC<Props> = ({ network, mirrorNodeUrl, setAccountInfo }) => {
               </>
             )}
 
-            {assetType === 'NFT' && (
-              <>
-                <label>
-                  Enter the supply public key for your NFT
-                  <input
-                    type="text"
-                    style={{ width: '100%' }}
-                    value={supplyPublicKey}
-                    placeholder="Enter the supply key"
-                    onChange={(e) => setSupplyPublicKey(e.target.value)}
-                  />
-                </label>
-                <br />
-              </>
-            )}
+            <label>
+              Enter the supply public key for your NFT(Optional for TOKEN and
+              required for NFT)
+              <input
+                type="text"
+                style={{ width: '100%' }}
+                value={supplyPublicKey}
+                placeholder="Enter the supply key"
+                onChange={(e) => setSupplyPublicKey(e.target.value)}
+              />
+            </label>
+            <br />
           </>
         ),
         button: (
