@@ -48,7 +48,12 @@ export class MintTokenFacade {
     const { hederaEvmAddress, hederaAccountId, network, mirrorNodeUrl } =
       state.currentAccount;
 
-    const { assetType, tokenId, amount, metadata } = mintTokenRequestParams;
+    const {
+      assetType,
+      tokenId,
+      amount,
+      metadata = [],
+    } = mintTokenRequestParams;
 
     const { privateKey, curve } =
       state.accountState[hederaEvmAddress][network].keyStore;
@@ -56,7 +61,7 @@ export class MintTokenFacade {
     let txReceipt = {} as TxReceipt;
     try {
       const panelToShow = [
-        heading('Mint a token'),
+        heading('Mint token'),
         text(
           'Learn more about minting tokens [here](https://docs.hedera.com/hedera/sdks-and-apis/sdks/readme-1/mint-a-token)',
         ),
@@ -70,9 +75,14 @@ export class MintTokenFacade {
       ];
       if (assetType === 'NFT') {
         panelToShow.push(
-          text(`Amount to mint: 1`),
-          text(`Metadata: ${metadata as string}`),
+          text(`Amount to mint: ${metadata.length}`),
+          text(`Metadata: `),
         );
+        panelToShow.push(divider());
+        for (const data of metadata) {
+          panelToShow.push(text(`🚀 ${data}`));
+        }
+        panelToShow.push(divider());
       } else {
         panelToShow.push(text(`Amount to mint: ${amount as number}`));
       }
@@ -129,10 +139,10 @@ export class MintTokenFacade {
       const mintTokenCommand = new MintTokenCommand(
         assetType,
         tokenId,
+        metadata,
         assetType === 'TOKEN'
           ? Number(amount) * Math.pow(10, Number(tokenInfo.decimals))
           : amount,
-        metadata,
       );
 
       const privateKeyObj = hederaClient.getPrivateKey();
@@ -141,9 +151,7 @@ export class MintTokenFacade {
       }
       txReceipt = await mintTokenCommand.execute(hederaClient.getClient());
     } catch (error: any) {
-      const errMessage = `Error while trying to create a token: ${String(
-        error,
-      )}`;
+      const errMessage = `Error while trying to mint tokens: ${String(error)}`;
       console.error(errMessage);
       throw providerErrors.unsupportedMethod(errMessage);
     }

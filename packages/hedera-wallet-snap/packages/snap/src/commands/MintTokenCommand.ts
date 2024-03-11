@@ -28,28 +28,32 @@ export class MintTokenCommand {
 
   readonly #tokenId: string;
 
-  readonly #amount: number | undefined;
+  readonly #metadata: string[];
 
-  readonly #metadata: string | undefined;
+  readonly #amount: number | undefined;
 
   constructor(
     assetType: 'TOKEN' | 'NFT',
     tokenId: string,
+    metadata: string[],
     amount?: number,
-    metadata?: string,
   ) {
     this.#assetType = assetType;
     this.#tokenId = tokenId;
-    this.#amount = amount;
     this.#metadata = metadata;
+    this.#amount = amount;
   }
 
   public async execute(client: Client): Promise<TxReceipt> {
     const transaction = new TokenMintTransaction().setTokenId(this.#tokenId);
 
     if (this.#assetType === 'NFT') {
-      transaction.addMetadata(
-        CryptoUtils.stringToUint8Array(this.#metadata as string),
+      // Iterate through metadata and convert each metadata to Uint8Array and store
+      // everything in Uint8Array[]
+      transaction.setMetadata(
+        this.#metadata.map((metadata) =>
+          CryptoUtils.stringToUint8Array(metadata),
+        ),
       );
     } else {
       transaction.setAmount(this.#amount as number);

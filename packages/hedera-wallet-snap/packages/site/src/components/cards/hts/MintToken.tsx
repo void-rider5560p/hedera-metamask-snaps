@@ -58,7 +58,7 @@ const MintToken: FC<Props> = ({ network, mirrorNodeUrl, setAccountInfo }) => {
         tokenId,
       } as MintTokenRequestParams;
       if (assetType === 'NFT') {
-        mintTokenParams.metadata = metadata;
+        mintTokenParams.metadata = [metadata];
       } else {
         if (Number.isFinite(amount)) {
           mintTokenParams.amount = amount;
@@ -93,7 +93,7 @@ const MintToken: FC<Props> = ({ network, mirrorNodeUrl, setAccountInfo }) => {
       content={{
         title: 'mintToken',
         description:
-          'Mint a fungible/non-fungible tokens to the Treasury account id.',
+          'Mint fungible/non-fungible tokens to the Treasury account id.',
         form: (
           <>
             <ExternalAccount ref={externalAccountRef} />
