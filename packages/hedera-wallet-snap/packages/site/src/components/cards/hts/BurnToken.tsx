@@ -128,7 +128,7 @@ const BurnToken: FC<Props> = ({ network, mirrorNodeUrl, setAccountInfo }) => {
             {assetType === 'TOKEN' && (
               <>
                 <label>
-                  Enter the amount of tokens to mint.{' '}
+                  Enter the amount of tokens to burn.{' '}
                   <input
                     type="number"
                     style={{ width: '100%' }}

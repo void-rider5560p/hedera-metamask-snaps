@@ -88,7 +88,15 @@ export class BurnTokenFacade {
       if (_.isEmpty(tokenInfo)) {
         const errMessage = `Error while trying to get token info for ${tokenId} from Hedera Mirror Nodes at this time`;
         console.error(errMessage);
-        throw new Error(errMessage);
+        if (assetType === 'TOKEN') {
+          throw new Error(errMessage);
+        } else {
+          panelToShow.push(
+            text(
+              `Token Info: Not available. Please proceed only if you know this NFT exists!`,
+            ),
+          );
+        }
       }
       panelToShow.push(
         text(`Burn from Treasury account: ${tokenInfo.treasury_account_id}`),
@@ -134,7 +142,7 @@ export class BurnTokenFacade {
       if (hederaClient === null) {
         throw new Error('hedera client returned null');
       }
-      const mintTokenCommand = new BurnTokenCommand(
+      const command = new BurnTokenCommand(
         assetType,
         tokenId,
         serialNumbers,
@@ -147,7 +155,7 @@ export class BurnTokenFacade {
       if (privateKeyObj === null) {
         throw new Error('private key object returned null');
       }
-      txReceipt = await mintTokenCommand.execute(hederaClient.getClient());
+      txReceipt = await command.execute(hederaClient.getClient());
     } catch (error: any) {
       const errMessage = `Error while trying to burn tokens: ${String(error)}`;
       console.error(errMessage);
