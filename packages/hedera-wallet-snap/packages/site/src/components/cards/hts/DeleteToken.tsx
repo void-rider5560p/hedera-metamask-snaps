@@ -23,7 +23,7 @@ import {
   MetamaskActions,
 } from '../../../contexts/MetamaskContext';
 import useModal from '../../../hooks/useModal';
-import { Account, DeleteTokenRequestParams } from '../../../types/snap';
+import { Account, PauseOrDeleteTokenRequestParams } from '../../../types/snap';
 import { deleteToken, shouldDisplayReconnectButton } from '../../../utils';
 import { Card, SendHelloButton } from '../../base';
 import ExternalAccount, {
@@ -52,7 +52,7 @@ const DeleteToken: FC<Props> = ({ network, mirrorNodeUrl, setAccountInfo }) => {
 
       const deleteTokenParams = {
         tokenId,
-      } as DeleteTokenRequestParams;
+      } as PauseOrDeleteTokenRequestParams;
 
       const response: any = await deleteToken(
         network,

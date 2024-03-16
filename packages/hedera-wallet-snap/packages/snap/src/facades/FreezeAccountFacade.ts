@@ -28,19 +28,9 @@ import { FreezeAccountRequestParams } from '../types/params';
 import { SnapDialogParams, WalletSnapParams } from '../types/state';
 import { CryptoUtils } from '../utils/CryptoUtils';
 import { SnapUtils } from '../utils/SnapUtils';
+import { Utils } from '../utils/Utils';
 
 export class FreezeAccountFacade {
-  /**
-   * Capitalizes the first letter of the given string.
-   *
-   * @param string - The string to capitalize.
-   * @returns The string with the first letter capitalized.
-   */
-  // eslint-disable-next-line no-restricted-syntax
-  private static readonly capitalizeFirstLetter = (string: string) => {
-    return string.charAt(0).toUpperCase() + string.slice(1);
-  };
-
   /**
    * Freezes transfers of the specified token for the account. The transaction must be
    * signed by the token's Freeze Key.
@@ -71,7 +61,7 @@ export class FreezeAccountFacade {
     try {
       const panelToShow = [
         heading(
-          `${FreezeAccountFacade.capitalizeFirstLetter(
+          `${Utils.capitalizeFirstLetter(
             freezeText,
           )} account for the specified token`,
         ),
