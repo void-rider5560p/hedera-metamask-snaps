@@ -49,7 +49,7 @@ const CreateSmartContract: FC<Props> = ({
   const [state, dispatch] = useContext(MetaMaskContext);
   const [loading, setLoading] = useState(false);
   const { showModal } = useModal();
-  const [gas, setGas] = useState(1000);
+  const [gas, setGas] = useState(8000000);
   const [bytecode, setBytecode] = useState('');
   const [adminKey, setAdminKey] = useState('');
 
