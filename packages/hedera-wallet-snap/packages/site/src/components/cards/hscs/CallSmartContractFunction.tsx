@@ -55,7 +55,7 @@ const CallSmartContractFunction: FC<Props> = ({
   const [contractId, setContractId] = useState('');
   const [functionName, setFunctionName] = useState('');
   const [functionParams, setFunctionParams] = useState('');
-  const [gas, setGas] = useState(1000000);
+  const [gas, setGas] = useState(100000);
 
   const externalAccountRef = useRef<GetExternalAccountRef>(null);
 
