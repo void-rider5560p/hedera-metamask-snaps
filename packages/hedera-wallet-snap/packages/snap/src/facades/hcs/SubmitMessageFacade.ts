@@ -38,7 +38,7 @@ export class SubmitMessageFacade {
   public static async submitMessage(
     walletSnapParams: WalletSnapParams,
     submitMessageParams: SubmitMessageRequestParams,
-  ): Promise<TxReceipt[]> {
+  ): Promise<TxReceipt> {
     const { origin, state } = walletSnapParams;
 
     const { hederaEvmAddress, hederaAccountId, network, mirrorNodeUrl } =
@@ -49,7 +49,7 @@ export class SubmitMessageFacade {
     const { privateKey, curve } =
       state.accountState[hederaEvmAddress][network].keyStore;
 
-    let txReceipts: TxReceipt[];
+    let txReceipt = {} as TxReceipt;
     try {
       const panelToShow: (
         | {
@@ -125,13 +125,13 @@ export class SubmitMessageFacade {
         chunkSize,
       );
 
-      txReceipts = await command.execute(hederaClient.getClient());
+      txReceipt = await command.execute(hederaClient.getClient());
     } catch (error: any) {
       const errMessage = 'Error while trying to submit a message';
       console.error('Error occurred: %s', errMessage, String(error));
       throw rpcErrors.transactionRejected(errMessage);
     }
 
-    return txReceipts;
+    return txReceipt;
   }
 }

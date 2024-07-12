@@ -19,10 +19,7 @@
  */
 
 import type { Client } from '@hashgraph/sdk';
-import {
-  TopicMessageSubmitTransaction,
-  TransactionReceiptQuery,
-} from '@hashgraph/sdk';
+import { TopicMessageSubmitTransaction } from '@hashgraph/sdk';
 import type { TxReceipt } from '../../types/hedera';
 import { Utils } from '../../utils/Utils';
 
@@ -47,7 +44,7 @@ export class SubmitMessageCommand {
     this.#chunkSize = chunkSize;
   }
 
-  public async execute(client: Client): Promise<TxReceipt[]> {
+  public async execute(client: Client): Promise<TxReceipt> {
     const transaction = new TopicMessageSubmitTransaction()
       .setTopicId(this.#topicID)
       .setMessage(this.#message);
@@ -58,19 +55,6 @@ export class SubmitMessageCommand {
     if (this.#chunkSize) {
       transaction.setChunkSize(this.#chunkSize);
     }
-
-    const txMessage = await transaction.executeAll(client);
-
-    // Initialize an array for receipts
-    const receipts = [];
-    for (const tx of txMessage) {
-      const txReceipt = await new TransactionReceiptQuery()
-        .setTransactionId(tx.transactionId)
-        .setIncludeChildren(true)
-        .execute(client);
-      receipts.push(Utils.formatTransactionReceipt(txReceipt));
-    }
-
-    return receipts;
+    return await Utils.executeTransaction(client, transaction);
   }
 }
