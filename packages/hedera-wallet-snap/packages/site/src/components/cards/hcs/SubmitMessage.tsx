@@ -37,7 +37,7 @@ type Props = {
   setAccountInfo: React.Dispatch<React.SetStateAction<Account>>;
 };
 
-const CreateSubmitMessage: FC<Props> = ({
+const SubmitMessage: FC<Props> = ({
   network,
   mirrorNodeUrl,
   setAccountInfo,
@@ -45,7 +45,7 @@ const CreateSubmitMessage: FC<Props> = ({
   const [state, dispatch] = useContext(MetaMaskContext);
   const [loading, setLoading] = useState(false);
   const { showModal } = useModal();
-  const [topicID, setTopicID] = useState('');
+  const [topicId, setTopicId] = useState('');
   const [message, setMessage] = useState('');
 
   const externalAccountRef = useRef<GetExternalAccountRef>(null);
@@ -57,7 +57,7 @@ const CreateSubmitMessage: FC<Props> = ({
         externalAccountRef.current?.handleGetAccountParams();
 
       const submitMessageParams = {
-        topicID,
+        topicId,
         message,
       } as SubmitMessageRequestParams;
 
@@ -97,9 +97,9 @@ const CreateSubmitMessage: FC<Props> = ({
               <input
                 type="text"
                 style={{ width: '100%' }}
-                value={topicID}
+                value={topicId}
                 placeholder="Enter topic ID"
-                onChange={(e) => setTopicID(e.target.value)}
+                onChange={(e) => setTopicId(e.target.value)}
               />
             </label>
             <br />
@@ -135,4 +135,4 @@ const CreateSubmitMessage: FC<Props> = ({
   );
 };
 
-export { CreateSubmitMessage };
+export { SubmitMessage };
