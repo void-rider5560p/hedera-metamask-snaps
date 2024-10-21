@@ -25,7 +25,6 @@ import {
 } from '../../contexts/MetamaskContext';
 import useModal from '../../hooks/useModal';
 import {
-  PublicAccountInfo,
   getAccountInfo,
   getCurrentMetamaskAccount,
   getCurrentNetwork,
@@ -35,6 +34,7 @@ import { Card, SendHelloButton } from '../base';
 import ExternalAccount, {
   GetExternalAccountRef,
 } from '../sections/ExternalAccount';
+import { PublicAccountInfo } from '../../types/snap';
 
 type Props = {
   setMetamaskAddress: React.Dispatch<React.SetStateAction<string>>;
