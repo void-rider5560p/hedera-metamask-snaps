@@ -67,7 +67,7 @@
     "@types/lodash.clonedeep": "^4.5.9",
     "@types/normalize-url": "^4.2.0",
     "@typescript-eslint/eslint-plugin": "5.62.0",
-    "@typescript-eslint/parser": "5.62.0",
+    "@typescript-eslint/parser": "8.46.3",
     "eslint": "8.38.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-import": "^2.29.1",
