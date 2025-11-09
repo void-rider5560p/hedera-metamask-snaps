@@ -2973,7 +2973,7 @@ __metadata:
     "@veramo/kms-local": 5.1.2
     "@veramo/message-handler": 5.1.2
     bignumber.js: ^9.1.2
-    did-jwt-vc: ^4.0.4
+    did-jwt-vc: ^4.0.16
     did-resolver: ^4.1.0
     eslint: 8.38.0
     eslint-config-prettier: ^9.1.0
@@ -10756,13 +10756,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"did-jwt-vc@npm:^4.0.0, did-jwt-vc@npm:^4.0.4":
+"did-jwt-vc@npm:^4.0.0":
   version: 4.0.4
   resolution: "did-jwt-vc@npm:4.0.4"
   dependencies:
     did-jwt: ^8.0.0
     did-resolver: ^4.1.0
   checksum: 3f22994d7796b54b9ff7ade81cd80d48a362c90254795236cc65ea62366346ef398863ce60e3d38c67c1e37c0b9ef942b9ad62afd682e659102284ece02bf9be
+  languageName: node
+  linkType: hard
+
+"did-jwt-vc@npm:^4.0.16":
+  version: 4.0.16
+  resolution: "did-jwt-vc@npm:4.0.16"
+  dependencies:
+    did-jwt: ^8.0.0
+    did-resolver: ^4.1.0
+  checksum: 14620d5db94c1dbb5c80f4a8ec58f65458af179eb521f081d3ef818d5331aa4b14f0cedec07b36a02d3665e60045423e7a36ca783935465b29466b37a90ede3b
   languageName: node
   linkType: hard
 
