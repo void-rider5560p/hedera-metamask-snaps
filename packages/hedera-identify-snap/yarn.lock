@@ -2968,7 +2968,7 @@ __metadata:
     "@veramo/did-manager": 5.1.2
     "@veramo/did-provider-key": 6.0.0
     "@veramo/did-provider-pkh": 5.1.2
-    "@veramo/did-resolver": 5.1.2
+    "@veramo/did-resolver": 6.0.0
     "@veramo/key-manager": 5.1.2
     "@veramo/kms-local": 5.1.2
     "@veramo/message-handler": 5.1.2
@@ -7029,16 +7029,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@veramo/did-resolver@npm:5.1.2":
-  version: 5.1.2
-  resolution: "@veramo/did-resolver@npm:5.1.2"
+"@veramo/did-resolver@npm:6.0.0":
+  version: 6.0.0
+  resolution: "@veramo/did-resolver@npm:6.0.0"
   dependencies:
-    "@veramo/core-types": ^5.1.2
-    "@veramo/utils": ^5.1.2
-    cross-fetch: ^3.1.4
+    "@veramo/core-types": ^6.0.0
+    "@veramo/utils": ^6.0.0
+    cross-fetch: ^4.0.0
     debug: ^4.3.3
-    did-resolver: ^4.0.1
-  checksum: 6eebb8e8dc4263218c0f8feef8ab9589801e9443abc3b5f822d5f728869caf112d780905a41ec8d32fcbfa151e0468b494af00ceb84cfc59936aad718760b3e3
+    did-resolver: ^4.1.0
+  checksum: 7d76668d5a18906cb17c7bb15874c6563b86492997d6108eea2021aa713c9daee6c359f2b77d084e77abae3add2c53d69d18f6d689582413bfa21e3b95a5bef3
   languageName: node
   linkType: hard
 
@@ -9998,7 +9998,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cross-fetch@npm:^3.1.4, cross-fetch@npm:^3.1.5":
+"cross-fetch@npm:^3.1.5":
   version: 3.1.8
   resolution: "cross-fetch@npm:3.1.8"
   dependencies:
