@@ -2564,7 +2564,7 @@ __metadata:
     eslint-plugin-prettier: ^5.2.1
     gatsby: ^5.13.7
     gatsby-plugin-manifest: ^5.13.1
-    gatsby-plugin-styled-components: ^6.13.1
+    gatsby-plugin-styled-components: ^6.15.0
     gatsby-plugin-svgr: ^3.0.0-beta.0
     lodash: ^4.17.21
     prettier: ^3.3.3
@@ -11813,9 +11813,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gatsby-plugin-styled-components@npm:^6.13.1":
-  version: 6.13.1
-  resolution: "gatsby-plugin-styled-components@npm:6.13.1"
+"gatsby-plugin-styled-components@npm:^6.15.0":
+  version: 6.15.0
+  resolution: "gatsby-plugin-styled-components@npm:6.15.0"
   dependencies:
     "@babel/runtime": ^7.20.13
   peerDependencies:
@@ -11824,7 +11824,7 @@ __metadata:
     react: ^18.0.0 || ^0.0.0
     react-dom: ^18.0.0 || ^0.0.0
     styled-components: ">=2.0.0"
-  checksum: 8b8b595f8122301eb0d526fd6fae10950b5912282b35cb6a52d64bbd7e414af2e9eb35bdca0f781e37a02428f16f95fbcac4d857e2aca9c041286d60fe8a3f32
+  checksum: ade36222b76782d8255cf1b6e2d56c0c791564ac7a1f92b31a00177a7f0c8f796c5d81813c12efc0e3975dbeb9118aa56fef6b8bc0b9995c9cbb6e82f293e32d
   languageName: node
   linkType: hard
 
